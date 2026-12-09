@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0B1020" />
+  <title>Learning Companion · Agora</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,500&display=swap" />
+  <link rel="stylesheet" href="/vendor/excalidraw/board.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body data-view="home">
+  <!-- Icon sprite -->
+  <svg class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+      <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M15 9.3V6a3 3 0 0 0-5.7-1.3M9 9v2a3 3 0 0 0 4.9 2.3M5 11a7 7 0 0 0 11.3 5.5M19 11a7 7 0 0 1-.6 2.8M12 18v3M3 3l18 18"/></symbol>
+      <symbol id="i-phone-off" viewBox="0 0 24 24"><path d="M4.5 13.5c-1-1-1-2.6.2-3.4C6.8 8.7 9.3 8 12 8s5.2.7 7.3 2.1c1.2.8 1.2 2.4.2 3.4l-1.1 1.1a1.5 1.5 0 0 1-1.9.2l-1.6-1a1.5 1.5 0 0 1-.7-1.3V11a10 10 0 0 0-4.4 0v1.5c0 .5-.3 1-.7 1.3l-1.6 1a1.5 1.5 0 0 1-1.9-.2z"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3"/></symbol>
+      <symbol id="i-video-off" viewBox="0 0 24 24"><path d="M16 16v.5A1.5 1.5 0 0 1 14.5 18h-10A1.5 1.5 0 0 1 3 16.5v-9A1.5 1.5 0 0 1 4.5 6H6m4 0h4.5A1.5 1.5 0 0 1 16 7.5V11l5-3v9M3 3l18 18"/></symbol>
+      <symbol id="i-aperture" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m14.3 3.3-5.8 10M20.4 9H9M18.4 18.2 12.6 8M9.7 20.7 15.5 10.7M3.6 15H15M5.6 5.8 11.4 16"/></symbol>
+      <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 12l3-3 2 2 4-4"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M12 8l1.5 2.5L16 12l-2.5 1.5L12 16l-1.5-2.5L8 12l2.5-1.5z"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+      <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></symbol>
+      <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M5 18.5V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8.5z"/><path d="M9 9h6M9 12h4"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.6 17.5A2 2 0 0 0 4.3 20.5h15.4a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 1-4L16 5l3 3L8 19z"/><path d="m14 7 3 3"/></symbol>
+      <symbol id="i-highlight" viewBox="0 0 24 24"><path d="m9 15 7.5-7.5a2.1 2.1 0 0 0-3-3L6 12l-1 4zM4 20h7"/></symbol>
+      <symbol id="i-eraser" viewBox="0 0 24 24"><path d="m7 20-4-4L14 5l6 6-9 9zM10 20h10M8.5 9.5l6 6"/></symbol>
+      <symbol id="i-shapes" viewBox="0 0 24 24"><rect x="3" y="13" width="8" height="8" rx="1.5"/><circle cx="17" cy="17" r="4"/><path d="m12 3 4.5 7h-9z"/></symbol>
+      <symbol id="i-type" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+      <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 6V4H6l6 8-6 8h12v-2"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+      <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+      <symbol id="i-usb" viewBox="0 0 24 24"><path d="M12 3v15M9 6l3-3 3 3M7 10v2l5 3 5-3v-2M12 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ Home (landing) — shown first; Start fades it into the studio below ============ -->
+  <section class="home" id="home" aria-label="Home">
+    <header class="home__bar">
+      <div class="brand">
+        <img class="brand__mark" src="/assets/logo.svg" alt="" width="34" height="34" />
+        <div class="brand__text">
+          <span class="brand__name">Learning Companion</span>
+          <span class="brand__by">Powered by Agora Conversational AI</span>
+        </div>
+      </div>
+      <div class="home__bar-right">
+        <label class="select home__grade">
+          <span class="sr-only">Class</span>
+          <svg class="ico select__lead"><use href="#i-book"/></svg>
+          <select id="home-grade"></select>
+          <svg class="ico select__chev"><use href="#i-chevron"/></svg>
+        </label>
+        <button class="icon-btn" type="button" data-action="open-settings" aria-label="Open settings" data-tip="Settings">
+          <svg class="ico"><use href="#i-settings"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="home__main">
+      <div class="home__left">
+        <div class="home__copy">
+          <span class="home__eyebrow"><span class="home__eyebrow-dot"></span>Live AI teacher · all subjects · Classes 1–12</span>
+          <h1 class="home__title">Meet Aria, your AI teacher who <span class="home__hl">listens</span>, <span class="home__hl">sees</span> and <span class="home__hl">explains</span></h1>
+          <p class="home__lead">Talk naturally, show your notebook under the camera, and watch every step appear on the board as she teaches.</p>
+          <div class="home__ctas">
+            <button class="btn btn--primary home__cta" type="button" data-start="new"><svg class="ico"><use href="#i-play"/></svg>Start lesson</button>
+            <button class="btn btn--ghost home__cta" type="button" data-start="homework"><svg class="ico"><use href="#i-video"/></svg>Check my homework</button>
+          </div>
+          <p class="home__fine"><svg class="ico"><use href="#i-spark"/></svg>Replies in under a second · understands Hinglish · remembers your progress</p>
+
+        </div>
+        <div class="home__welcome" id="home-welcome" hidden></div>
+        <div class="home__features">
+          <article class="feature"><span class="feature__icon"><svg class="ico"><use href="#i-mic"/></svg></span><h3>Talk naturally</h3><p>Ask out loud, interrupt any time.</p></article>
+          <article class="feature"><span class="feature__icon"><svg class="ico"><use href="#i-eye"/></svg></span><h3>Sees your page</h3><p>Checks your notebook step by step.</p></article>
+          <article class="feature"><span class="feature__icon"><svg class="ico"><use href="#i-board"/></svg></span><h3>Live whiteboard</h3><p>Steps and diagrams as she talks.</p></article>
+          <article class="feature"><span class="feature__icon"><svg class="ico"><use href="#i-spark"/></svg></span><h3>Remembers you</h3><p>Picks up where you left off.</p></article>
+        </div>
+      </div>
+        <div class="home__visual" aria-hidden="true">
+          <div class="home__glow"></div>
+          <div class="home__portrait"><img src="/assets/aria.webp" alt="" width="800" height="1000" decoding="async" fetchpriority="high" /></div>
+          <div class="home__chip home__chip--state"><span class="home__chip-dot"></span>Listening<span class="home__bars"><i></i><i></i><i></i><i></i></span></div>
+          <div class="home__chip home__chip--math">2x + 5 = 15 <svg class="ico"><use href="#i-check"/></svg></div>
+          <div class="home__chip home__chip--name"><strong>Aria</strong><span>AI teacher</span></div>
+        </div>
+    </div>
+
+    <div class="home__bottom">
+      <div class="home__ready" id="home-ready">
+        <span class="home__ready-title">Ready check</span>
+        <span class="ready" id="ready-mic" data-state="wait"><span class="ready__dot"></span><span class="ready__text">Microphone</span><button class="ready__btn" type="button" id="ready-mic-test" hidden>Test</button><span class="ready__meter" id="ready-meter" hidden><i></i><i></i><i></i><i></i><i></i></span></span>
+        <span class="ready" id="ready-cam" data-state="wait"><span class="ready__dot"></span><span class="ready__text">Camera</span></span>
+        <span class="ready" id="ready-ains" data-state="wait"><span class="ready__dot"></span><span class="ready__text">Noise suppression</span></span>
+        <span class="ready" id="ready-aria" data-state="wait"><span class="ready__dot"></span><span class="ready__text">Aria</span></span>
+      </div>
+      <footer class="home__foot">
+        <span>Built on Agora Conversational AI · RTC · RTM</span>
+        <span>Your progress is saved on this device only · no recordings are kept</span>
+      </footer>
+    </div>
+  </section>
+
+  <div class="app" id="app" data-focus="board">
+    <!-- ============ Top bar ============ -->
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand__mark" src="/assets/logo.svg" alt="" width="34" height="34" />
+        <div class="brand__text">
+          <span class="brand__name">Learning Companion</span>
+          <span class="brand__by">Powered by Agora Conversational AI</span>
+        </div>
+      </div>
+
+      <div class="crumbs" aria-label="Current lesson">
+        <span class="crumb crumb--subject"><svg class="ico"><use href="#i-book" id="crumb-icon"/></svg><span id="crumb-subject">All subjects</span></span>
+        <span class="crumbs__sep" aria-hidden="true">/</span>
+        <span class="crumb" id="crumb-topic">Ask Aria anything</span>
+        <span class="crumbs__sep" aria-hidden="true">/</span>
+        <span class="crumb crumb--muted" id="crumb-grade">Class 8</span>
+      </div>
+
+      <div class="topbar__right">
+        <span class="pill" id="server-pill" data-tone="danger" title="Backend connection" hidden>
+          <span class="pill__dot"></span><span class="pill__text">Server offline</span>
+        </span>
+        <!-- Aria status (was the right-column avatar panel): state, session timer, mini orb -->
+        <div class="aria-chip" id="avatar-stage" data-state="idle" data-video="off" role="status" aria-live="polite" title="Start a session to meet your AI teacher.">
+          <span class="orb orb--mini" aria-hidden="true">
+            <span class="orb__ring orb__ring--1"></span>
+            <span class="orb__ring orb__ring--2"></span>
+            <span class="orb__spin"></span>
+            <span class="orb__core"><span class="orb__initial">A</span></span>
+          </span>
+          <span class="aria-chip__text">
+            <span class="aria-chip__row">
+              <span class="aria-chip__name">Aria</span>
+              <span class="aria-chip__state"><span class="state-chip__dot"></span><span id="avatar-state-label">Offline</span></span>
+              <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="aria-chip__sub" id="session-pill" data-tone="neutral"><span class="pill__text">AI teacher · all subjects</span></span>
+          </span>
+        </div>
+        <button class="icon-btn" id="open-settings" type="button" aria-label="Open settings" data-tip="Settings">
+          <svg class="ico"><use href="#i-settings"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ Studio ============ -->
+    <main class="studio" id="studio">
+
+      <!-- Whiteboard -->
+      <section class="panel board" id="board-panel" aria-labelledby="board-title">
+        <header class="panel__head">
+          <div class="panel__title">
+            <span class="tile tile--indigo"><svg class="ico"><use href="#i-board"/></svg></span>
+            <div>
+              <h2 id="board-title">Lesson board</h2>
+              <p class="panel__sub" id="board-sub">Explanations appear here as Aria teaches</p>
+            </div>
+          </div>
+          <div class="board__tools" role="toolbar" aria-label="Lesson board controls">
+            <span class="pill pill--sm" id="board-pill" data-tone="neutral"><span class="pill__dot"></span><span class="pill__text">Board</span></span>
+            <div class="board__demo">
+              <button class="board__btn" id="board-demo-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="board-demo-menu" disabled>
+                <svg class="ico"><use href="#i-play"/></svg><span id="board-demo-label">Demo lesson</span>
+              </button>
+              <div class="board__menu" id="board-demo-menu" role="menu" hidden></div>
+            </div>
+            <button class="tool" id="board-clear" type="button" aria-label="Clear board" data-tip="Clear board" disabled><svg class="ico"><use href="#i-eraser"/></svg></button>
+          </div>
+          <button class="icon-btn icon-btn--sm board__restore" id="board-restore" type="button" aria-label="Make board the main view" data-tip="Focus board">
+            <svg class="ico"><use href="#i-expand"/></svg>
+          </button>
+        </header>
+
+        <!-- End of lesson (shown after a session; the board stays for review) -->
+        <aside class="lesson-end" id="lesson-end" role="status" aria-live="polite" hidden>
+          <button class="icon-btn icon-btn--sm lesson-end__close" type="button" id="lesson-end-close" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+          <p class="lesson-end__eyebrow"><svg class="ico"><use href="#i-check"/></svg>Lesson complete</p>
+          <p class="lesson-end__meta" id="lesson-end-meta"></p>
+          <p class="lesson-end__summary" id="lesson-end-summary"></p>
+          <p class="lesson-end__next" id="lesson-end-next" hidden></p>
+          <div class="lesson-end__actions">
+            <button class="btn btn--primary btn--sm" type="button" id="lesson-end-home"><svg class="ico"><use href="#i-arrow-left"/></svg>Back to home</button>
+            <button class="btn btn--ghost btn--sm" type="button" id="lesson-end-again"><svg class="ico"><use href="#i-play"/></svg>Start another lesson</button>
+          </div>
+        </aside>
+
+        <!-- Presenter mode (?presenter): live pipeline metrics for demos -->
+        <aside class="presenter" id="presenter" aria-label="Live pipeline metrics" hidden></aside>
+
+        <div class="board__live" id="board-live" hidden aria-label="Lesson board">
+          <div class="board__surface" id="board-surface"></div>
+          <div class="board__empty" id="board-empty">
+            <svg class="board__empty-art" viewBox="0 0 240 150" aria-hidden="true">
+              <rect x="20" y="14" width="200" height="112" rx="12" class="be-frame"/>
+              <path d="M44 48h70M44 66h104M44 84h56" class="be-line"/>
+              <path d="M126 92l18-24 14 14 22-30" class="be-chart"/>
+              <circle cx="180" cy="52" r="5" class="be-dot"/>
+              <path d="M150 104c10-6 22-6 32 0" class="be-line be-line--soft"/>
+              <path d="M96 126l-10 16M144 126l10 16" class="be-leg"/>
+            </svg>
+            <p class="board__empty-title">Your lesson board</p>
+            <p class="board__empty-text">Ask Aria a question or show her your notebook — she writes, draws and explains here as she talks.</p>
+            <p class="board__empty-hint">Try: “Explain photosynthesis” · “Solve 3x + 5 = 20” · “Check my notebook”</p>
+          </div>
+          <p class="board__caption" id="board-caption" hidden aria-live="polite"></p>
+        </div>
+        <div class="board__canvas" id="board-canvas">
+          <div class="board__ribbon">
+            <svg class="ico"><use href="#i-info"/></svg>
+            <span id="board-ribbon-text">Static design preview — loading the live lesson board…</span>
+          </div>
+
+          <article class="lesson">
+            <p class="lesson__eyebrow">Exercise 4.2 · Question 5</p>
+            <h3 class="lesson__title">Solve for <var>x</var></h3>
+
+            <ol class="steps">
+              <li class="step">
+                <span class="step__n">1</span>
+                <span class="math">2<var>x</var> + 5 = 15</span>
+                <span class="step__note">Given</span>
+              </li>
+              <li class="step step--mistake">
+                <span class="step__n">2</span>
+                <span class="math">2<var>x</var> = 15 <span class="mark-mistake">+ 5</span></span>
+                <span class="step__hand">Moving +5 across the “=” …<br />what happens to its sign?</span>
+              </li>
+              <li class="step">
+                <span class="step__n">3</span>
+                <span class="math">2<var>x</var> = 15 <span class="mark-hl">− 5</span> = 10</span>
+                <span class="step__note">Subtract 5 from both sides</span>
+              </li>
+              <li class="step step--done">
+                <span class="step__n">4</span>
+                <span class="math"><var>x</var> = 5</span>
+                <span class="step__check"><svg class="ico"><use href="#i-check"/></svg>Check: 2(5) + 5 = 15</span>
+              </li>
+            </ol>
+
+            <aside class="hint">
+              <span class="hint__icon"><svg class="ico"><use href="#i-spark"/></svg></span>
+              <div>
+                <p class="hint__label">Guiding question</p>
+                <p class="hint__text">If you take 5 away from the left side, what must you do to the right side to keep the equation balanced?</p>
+              </div>
+            </aside>
+          </article>
+        </div>
+      </section>
+
+      <!-- Aria video (Phase 5): picture-in-picture over the main stage -->
+      <div class="pip" id="aria-pip" data-corner="br" data-state="idle" hidden aria-label="Aria video">
+        <div class="pip__video" id="avatar-video"></div>
+        <div class="pip__wait"><span class="spinner" aria-hidden="true"></span><span>Aria is joining…</span></div>
+        <div class="pip__bar">
+          <span class="pip__name">Aria</span>
+          <span class="pip__state" id="pip-state">Connecting</span>
+          <button class="pip__btn" id="pip-min" type="button" aria-label="Minimise Aria video" data-tip="Minimise"><svg class="ico"><use href="#i-minimize"/></svg></button>
+        </div>
+      </div>
+
+      <!-- Document camera -->
+      <section class="panel camera" id="camera-panel" aria-labelledby="camera-title" data-collapsed="false">
+        <header class="panel__head">
+          <div class="panel__title">
+            <span class="tile tile--cyan"><svg class="ico"><use href="#i-video"/></svg></span>
+            <div>
+              <h2 id="camera-title">Document camera</h2>
+              <p class="panel__sub" id="cam-device-name">No camera selected</p>
+            </div>
+          </div>
+          <div class="panel__actions">
+            <button class="follow-chip" id="follow-chip" type="button" hidden data-tip="Auto-sync is following this problem — click to stop">
+              <span class="follow-chip__dot" aria-hidden="true"></span><span id="follow-label">Following</span>
+              <svg class="ico" aria-hidden="true"><use href="#i-x"/></svg>
+            </button>
+            <span class="pill pill--sm" id="cam-pill" data-tone="neutral"><span class="pill__dot"></span><span class="pill__text">Off</span></span>
+            <button class="icon-btn icon-btn--sm" id="cam-collapse" type="button" aria-label="Minimize camera" aria-expanded="true" data-tip="Minimize">
+              <svg class="ico ico--chev"><use href="#i-chevron"/></svg>
+            </button>
+            <button class="icon-btn icon-btn--sm" id="cam-expand" type="button" aria-label="Expand camera to main view" data-tip="Expand (F)">
+              <svg class="ico"><use href="#i-expand"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="camera__body">
+          <div class="cam-stage" id="cam-stage" data-state="idle">
+            <video id="cam-video" autoplay playsinline muted aria-label="Live document camera preview"></video>
+            <div class="cam-flash" id="cam-flash" aria-hidden="true"></div>
+            <div class="cam-scan" aria-hidden="true"><span class="cam-scan__line"></span><span class="cam-scan__label"><svg class="ico"><use href="#i-eye"/></svg>Aria is looking…</span></div>
+            <span class="cam-live" aria-hidden="true"><span></span>Live</span>
+            <span class="cam-meta" id="cam-meta"></span>
+            <div class="cam-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+            <!-- Overlays (one visible per state) -->
+            <div class="cam-overlay cam-overlay--idle">
+              <span class="empty-icon"><svg class="ico"><use href="#i-usb"/></svg></span>
+              <p class="cam-overlay__title">Camera is off</p>
+              <p class="cam-overlay__text">Connect your IPEVO V4K over USB and point it at your notebook.</p>
+              <button class="btn btn--primary" type="button" data-action="cam-start">
+                <svg class="ico"><use href="#i-video"/></svg>Start camera
+              </button>
+            </div>
+            <div class="cam-overlay cam-overlay--requesting" role="status">
+              <span class="spinner" aria-hidden="true"></span>
+              <p class="cam-overlay__title">Connecting to camera…</p>
+              <p class="cam-overlay__text">Allow camera access if your browser asks.</p>
+            </div>
+            <div class="cam-overlay cam-overlay--error" role="alert">
+              <span class="empty-icon empty-icon--danger"><svg class="ico"><use href="#i-alert"/></svg></span>
+              <p class="cam-overlay__title" id="cam-error-title">Camera unavailable</p>
+              <p class="cam-overlay__text" id="cam-error-text"></p>
+              <div class="cam-overlay__actions">
+                <button class="btn btn--primary" type="button" data-action="cam-start">Try again</button>
+                <button class="btn btn--ghost" type="button" data-action="open-settings">Camera settings</button>
+              </div>
+            </div>
+            <div class="cam-overlay cam-overlay--disconnected" role="alert">
+              <span class="empty-icon empty-icon--warn"><svg class="ico"><use href="#i-usb"/></svg></span>
+              <p class="cam-overlay__title">Camera disconnected</p>
+              <p class="cam-overlay__text">Reconnect the USB cable — the preview resumes automatically.</p>
+              <button class="btn btn--ghost" type="button" data-action="cam-start">Reconnect now</button>
+            </div>
+          </div>
+
+          <div class="cam-controls">
+            <label class="select" for="cam-select">
+              <span class="sr-only">Camera device</span>
+              <svg class="ico select__lead"><use href="#i-video"/></svg>
+              <select id="cam-select" disabled><option>Detecting cameras…</option></select>
+              <svg class="ico select__chev"><use href="#i-chevron"/></svg>
+            </label>
+            <button class="icon-btn" id="cam-rotate" type="button" aria-label="Rotate 180°" aria-pressed="false" data-tip="Rotate 180°">
+              <svg class="ico"><use href="#i-rotate"/></svg>
+            </button>
+            <button class="last-shot" id="cam-last-shot" type="button" aria-label="Open latest capture" hidden>
+              <img alt="" id="cam-last-img" />
+            </button>
+            <button class="shutter" id="cam-capture" type="button" aria-label="Capture image (C)" data-tip="Capture (C)" disabled>
+              <span class="shutter__inner"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Context panels -->
+      <section class="panel context" id="context-panel" aria-label="Session context">
+        <div class="tabs" role="tablist" aria-label="Session panels">
+          <button class="tab" role="tab" id="tab-transcript" aria-controls="pane-transcript" aria-selected="true">Transcript<span class="tab__live" id="transcript-dot" hidden></span>
+          </button>
+          <button class="tab" role="tab" id="tab-progress" aria-controls="pane-progress" aria-selected="false" tabindex="-1">Progress
+          </button>
+          <button class="tab" role="tab" id="tab-vision" aria-controls="pane-vision" aria-selected="false" tabindex="-1">
+            Vision<span class="tab__live" id="vision-dot" hidden></span>
+          </button>
+          <button class="tab" role="tab" id="tab-captures" aria-controls="pane-captures" aria-selected="false" tabindex="-1">Captures<span class="tab__count" id="captures-count">0</span>
+          </button>
+        </div>
+
+        <div class="pane pane--transcript" id="pane-transcript" role="tabpanel" aria-labelledby="tab-transcript">
+          <span class="metric-chip" id="transcript-metric" title="Latest pipeline latency (AGENT_METRICS)" hidden></span>
+          <div class="empty" id="transcript-empty">
+            <div class="ghost-chat" aria-hidden="true">
+              <span class="ghost ghost--ai"></span>
+              <span class="ghost ghost--me"></span>
+              <span class="ghost ghost--ai ghost--short"></span>
+            </div>
+            <p class="empty__title">Your conversation lives here</p>
+            <p class="empty__text" id="transcript-empty-text">Start a session to talk with Aria. Live captions of both of you appear here.</p>
+          </div>
+          <ol class="transcript" id="transcript-list" aria-live="polite" aria-label="Conversation transcript" hidden></ol>
+        </div>
+
+        <div class="pane" id="pane-vision" role="tabpanel" aria-labelledby="tab-vision" hidden>
+          <div class="vision-busy" id="vision-busy" role="status" hidden><span class="spinner spinner--sm" aria-hidden="true"></span>Aria is reading your page…</div>
+          <div class="empty" id="vision-empty">
+            <span class="empty-icon"><svg class="ico"><use href="#i-eye"/></svg></span>
+            <p class="empty__title">Aria hasn’t looked yet</p>
+            <p class="empty__text">Ask “Can you check my work?” or press <kbd>L</kbd>. Aria reads your page only when it helps.</p>
+          </div>
+          <article class="obs" id="vision-card" hidden>
+            <div class="obs__head">
+              <div class="obs__media"><img id="obs-img" alt="Frame Aria analysed" /></div>
+              <div class="obs__head-text">
+                <span class="obs__badge" id="obs-badge"></span>
+                <p class="obs__problem" id="obs-problem"></p>
+                <p class="obs__meta"><span id="obs-type"></span><span aria-hidden="true">·</span><span id="obs-conf"></span><span aria-hidden="true">·</span><span id="obs-time"></span></p>
+              </div>
+            </div>
+            <p class="obs__verdict" id="obs-verdict"></p>
+            <ol class="obs__steps" id="obs-steps" aria-label="Steps Aria read"></ol>
+            <p class="obs__summary" id="obs-summary"></p>
+            <p class="obs__foot" id="obs-foot"></p>
+          </article>
+        </div>
+
+        <div class="pane" id="pane-captures" role="tabpanel" aria-labelledby="tab-captures" hidden>
+          <div class="empty" id="captures-empty">
+            <span class="empty-icon"><svg class="ico"><use href="#i-aperture"/></svg></span>
+            <p class="empty__title">No captures yet</p>
+            <p class="empty__text">Press the shutter or <kbd>C</kbd> to snapshot your notebook. Captures stay on this device.</p>
+          </div>
+          <ul class="gallery" id="captures-grid" aria-label="Captured images"></ul>
+        </div>
+
+        <div class="pane" id="pane-progress" role="tabpanel" aria-labelledby="tab-progress" hidden>
+          <section class="pg-practice" id="practice-card" aria-label="Practice"></section>
+          <div class="progress" id="progress-root" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ Floating dock ============ -->
+    <nav class="dock" aria-label="Session controls">
+      <button class="dock__btn" type="button" id="dock-mic" aria-label="Microphone" aria-pressed="false" data-tip="Microphone (in session)" disabled>
+        <svg class="ico"><use href="#i-mic"/></svg>
+      </button>
+      <button class="dock__btn" type="button" id="dock-camera" aria-label="Turn camera on" aria-pressed="false" data-tip="Camera">
+        <svg class="ico"><use href="#i-video-off"/></svg>
+      </button>
+      <button class="dock__btn" type="button" id="dock-look" aria-label="Show Aria my notebook" data-tip="Show Aria my page (L)">
+        <svg class="ico"><use href="#i-eye"/></svg>
+      </button>
+      <span class="dock__sep" aria-hidden="true"></span>
+      <button class="dock__primary" type="button" id="dock-session" data-state="idle">
+        <span class="dock__spinner" aria-hidden="true"></span>
+        <svg class="ico"><use href="#i-spark"/></svg>
+        <span id="dock-session-label">Start session</span>
+      </button>
+      <span class="dock__sep" aria-hidden="true"></span>
+      <button class="dock__btn" type="button" id="dock-focus" aria-label="Switch main view to camera" data-tip="Swap view (F)">
+        <svg class="ico"><use href="#i-board"/></svg>
+      </button>
+      <button class="dock__btn" type="button" id="dock-settings" aria-label="Settings" data-tip="Settings">
+        <svg class="ico"><use href="#i-settings"/></svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ============ Settings drawer ============ -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="settings" aria-labelledby="settings-title" aria-hidden="true" inert>
+    <header class="drawer__head">
+      <h2 id="settings-title">Settings</h2>
+      <button class="icon-btn icon-btn--sm" type="button" data-action="close-settings" aria-label="Close settings"><svg class="ico"><use href="#i-x"/></svg></button>
+    </header>
+
+    <div class="drawer__body">
+      <section class="setting-group">
+        <h3 class="setting-group__title">Student</h3>
+        <div class="field">
+          <label class="field__label" for="set-grade">Class</label>
+          <label class="select select--block">
+            <select id="set-grade"></select>
+            <svg class="ico select__chev"><use href="#i-chevron"/></svg>
+          </label>
+          <p class="field__hint">Aria adapts explanations to this class (all subjects). Applies to the next session.</p>
+        </div>
+        <div class="field">
+          <span class="field__label" id="teach-style-label">Teaching style</span>
+          <div class="segmented" id="set-teach-style" data-pref="teach.style" role="radiogroup" aria-labelledby="teach-style-label">
+            <button type="button" role="radio" data-value="interactive" aria-checked="true">Interactive</button>
+            <button type="button" role="radio" data-value="stepwise" aria-checked="false">Step by step</button>
+            <button type="button" role="radio" data-value="quick" aria-checked="false">Quick</button>
+          </div>
+          <p class="field__hint" id="teach-style-hint">Small steps with a quick check now and then. Recommended.</p>
+        </div>
+        <div class="field">
+          <span class="field__label" id="teach-language-label">Language</span>
+          <div class="segmented" id="set-teach-language" data-pref="teach.language" role="radiogroup" aria-labelledby="teach-language-label">
+            <button type="button" role="radio" data-value="auto" aria-checked="true">Auto</button>
+            <button type="button" role="radio" data-value="english" aria-checked="false">English</button>
+            <button type="button" role="radio" data-value="hinglish" aria-checked="false">Hinglish</button>
+          </div>
+          <p class="field__hint" id="teach-language-hint">Aria replies in English or Hinglish, matching how you speak.</p>
+        </div>
+        <div class="field">
+          <span class="field__label" id="teach-speed-label">Speaking speed</span>
+          <div class="segmented" id="set-teach-speed" data-pref="teach.speed" role="radiogroup" aria-labelledby="teach-speed-label">
+            <button type="button" role="radio" data-value="slower" aria-checked="false">Slower</button>
+            <button type="button" role="radio" data-value="normal" aria-checked="true">Normal</button>
+            <button type="button" role="radio" data-value="faster" aria-checked="false">Faster</button>
+          </div>
+          <p class="field__hint">Applies to the next session.</p>
+        </div>
+        <div class="field field--row">
+          <div>
+            <span class="field__label" id="ains-label">AI noise suppression</span>
+            <p class="field__hint" id="ains-hint">Removes background noise (TV, fan, keyboard, traffic) from your microphone so Aria hears you clearly. Works in Chrome and Edge on a computer.</p>
+          </div>
+          <button class="switch" id="set-ains" type="button" role="switch" aria-checked="true" aria-labelledby="ains-label"><span></span></button>
+        </div>
+        <div class="field" id="ains-strength-field">
+          <span class="field__label" id="ains-strength-label">Noise suppression strength</span>
+          <div class="segmented" id="set-ains-strength" role="radiogroup" aria-labelledby="ains-strength-label">
+            <button type="button" role="radio" data-value="soft" aria-checked="true">Gentle</button>
+            <button type="button" role="radio" data-value="strong" aria-checked="false">Strong</button>
+          </div>
+          <p class="field__hint">Gentle is recommended. Strong removes more noise but can clip quiet voices.</p>
+        </div>
+        <div class="field field--row">
+          <div>
+            <span class="field__label" id="avatar-label">Video avatar</span>
+            <p class="field__hint" id="avatar-hint">Aria appears as a lip-synced video teacher (Anam). Applies to the next session.</p>
+          </div>
+          <button class="switch" id="set-avatar" type="button" role="switch" aria-checked="true" aria-labelledby="avatar-label"><span></span></button>
+        </div>
+      </section>
+
+      <section class="setting-group">
+        <h3 class="setting-group__title">Learning data</h3>
+        <p class="field__hint">Aria remembers your sessions on this computer only: summaries, skills and mistakes to watch for. Camera images and conversations are never stored.</p>
+        <button class="btn btn--ghost btn--block btn--danger" type="button" id="set-forget">
+          <svg class="ico"><use href="#i-trash"/></svg><span id="set-forget-label">Forget my learning data</span>
+        </button>
+      </section>
+
+      <section class="setting-group">
+        <h3 class="setting-group__title">Document camera</h3>
+        <div class="field">
+          <label class="field__label" for="set-cam-select">Device</label>
+          <label class="select select--block">
+            <select id="set-cam-select" disabled><option>Detecting cameras…</option></select>
+            <svg class="ico select__chev"><use href="#i-chevron"/></svg>
+          </label>
+          <p class="field__hint">IPEVO cameras are selected automatically when connected.</p>
+        </div>
+        <div class="field">
+          <span class="field__label" id="res-label">Resolution</span>
+          <div class="segmented" id="set-resolution" role="radiogroup" aria-labelledby="res-label"></div>
+          <p class="field__hint" id="res-hint">Higher resolution improves text recognition. Falls back automatically.</p>
+        </div>
+        <div class="field field--row">
+          <div>
+            <span class="field__label" id="rot-label">Rotate 180°</span>
+            <p class="field__hint">For a camera facing the student.</p>
+          </div>
+          <button class="switch" id="set-rotate" type="button" role="switch" aria-checked="false" aria-labelledby="rot-label"><span></span></button>
+        </div>
+        <div class="field field--row">
+          <div>
+            <span class="field__label" id="sync-label">Auto-sync notebook</span>
+            <p class="field__hint">While you work on a problem, quietly re-reads the page after you finish writing so Aria answers instantly. Starts when you name a problem or ask Aria to look; stops when you say you're done, the answer is verified, or after 4 idle minutes.</p>
+          </div>
+          <button class="switch" id="set-autosync" type="button" role="switch" aria-checked="true" aria-labelledby="sync-label"><span></span></button>
+        </div>
+        <button class="btn btn--ghost btn--block" type="button" id="set-refresh-devices">
+          <svg class="ico"><use href="#i-rotate"/></svg>Refresh device list
+        </button>
+      </section>
+
+      <section class="setting-group">
+        <h3 class="setting-group__title">AI teacher states <span class="tag tag--soon">Visual preview</span></h3>
+        <p class="field__hint">Preview avatar states for design review. Disabled while a live session is running.</p>
+        <div class="segmented segmented--wrap" id="set-agent-state" role="radiogroup" aria-label="Preview AI teacher state"></div>
+      </section>
+
+      <section class="setting-group">
+        <h3 class="setting-group__title">System</h3>
+        <dl class="kv" id="sys-info">
+          <div><dt>Server</dt><dd id="sys-server">—</dd></div>
+          <div><dt>Version</dt><dd id="sys-version">—</dd></div>
+          <div><dt>Voice pipeline</dt><dd id="sys-provider">—</dd></div>
+          <div><dt>Vision</dt><dd id="sys-vision">—</dd></div>
+          <div><dt>Integrations</dt><dd id="sys-integrations">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="setting-group">
+        <h3 class="setting-group__title">Shortcuts</h3>
+        <dl class="kv kv--keys">
+          <div><dt>Mute / unmute (in session)</dt><dd><kbd>M</kbd></dd></div>
+          <div><dt>Show Aria my page</dt><dd><kbd>L</kbd></dd></div>
+          <div><dt>Capture image</dt><dd><kbd>C</kbd></dd></div>
+          <div><dt>Swap main view</dt><dd><kbd>F</kbd></dd></div>
+          <div><dt>Close panel</dt><dd><kbd>Esc</kbd></dd></div>
+        </dl>
+      </section>
+    </div>
+  </aside>
+
+  <!-- ============ Lightbox ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Captured image" hidden>
+    <div class="lightbox__bar">
+      <div class="lightbox__meta" id="lightbox-meta"></div>
+      <div class="lightbox__actions">
+        <button class="btn btn--ghost btn--sm" type="button" id="lightbox-ask">
+          <svg class="ico"><use href="#i-spark"/></svg>Ask Aria
+        </button>
+        <a class="btn btn--ghost btn--sm" id="lightbox-download" download><svg class="ico"><use href="#i-download"/></svg>Download</a>
+        <button class="btn btn--ghost btn--sm btn--danger" type="button" id="lightbox-delete"><svg class="ico"><use href="#i-trash"/></svg>Delete</button>
+        <button class="icon-btn icon-btn--sm" type="button" data-action="close-lightbox" aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+    <div class="lightbox__stage">
+      <button class="icon-btn lightbox__nav lightbox__nav--prev" type="button" id="lightbox-prev" aria-label="Previous capture"><svg class="ico"><use href="#i-arrow-left"/></svg></button>
+      <img id="lightbox-img" alt="Captured notebook image" />
+      <button class="icon-btn lightbox__nav lightbox__nav--next" type="button" id="lightbox-next" aria-label="Next capture"><svg class="ico"><use href="#i-arrow-right"/></svg></button>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

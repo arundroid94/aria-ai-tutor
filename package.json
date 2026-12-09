@@ -1,0 +1,47 @@
+{
+  "name": "aria-ai-tutor",
+  "version": "0.6.0",
+  "description": "Real-time voice AI tutor with a live avatar, lesson memory and an optional human-tutor handoff, built on Agora Conversational AI.",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "NODE_ENV=test node --test tests/*.test.js",
+    "build:vendor": "node scripts/build-vendor.mjs",
+    "postinstall": "node scripts/build-vendor.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "0.18.1",
+    "@excalidraw/mermaid-to-excalidraw": "2.2.2",
+    "agora-agent-client-toolkit": "1.2.0",
+    "agora-agents": "^2.3.1",
+    "agora-extension-ai-denoiser": "2.0.2",
+    "agora-rtc-sdk-ng": "^4.24.3",
+    "agora-rtm": "^2.2.3",
+    "agora-token": "^2.0.5",
+    "mathjax": "3.2.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "overrides": {
+    "katex": "^0.19.0",
+    "lodash-es": "^4.18.1",
+    "nanoid": "^3.3.20",
+    "@excalidraw/mermaid-to-excalidraw": {
+      "nanoid": "^5.1.16"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arundroid94/aria-ai-tutor.git"
+  }
+}

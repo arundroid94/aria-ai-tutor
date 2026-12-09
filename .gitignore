@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+*.log
+
+# Local captures / build artifacts
+captures/
+data/
+dist/
+vendor-build/
+coverage/

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Board Lab · Phase 0 spike</title>
+  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/vendor/excalidraw/board.css" />
+  <link rel="stylesheet" href="/css/lab.css" />
+  <!-- MathJax 3 (self-hosted). Config must exist before the library loads (CSP: no inline scripts). -->
+  <script src="/js/lab/mathjax-config.js"></script>
+  <script src="/vendor/mathjax/tex-svg-full.js" defer></script>
+  <script type="module" src="/js/lab/board-lab.js"></script>
+</head>
+<body>
+  <aside class="lab-panel">
+    <h1>Board lab</h1>
+    <p class="lab-sub">Phase 0 spike — Excalidraw (sealed bundle) driven from vanilla JS. Not part of the app UI.</p>
+    <div class="lab-actions">
+      <button id="run-all" type="button" class="primary">Run all checks</button>
+      <div id="test-buttons" class="lab-grid"></div>
+      <button id="clear" type="button">Clear board</button>
+    </div>
+    <ol id="results" class="lab-results" aria-live="polite"></ol>
+  </aside>
+  <main class="lab-board-wrap">
+    <div id="board" class="lab-board"></div>
+    <div id="math-scratch" class="lab-scratch" aria-hidden="true"></div>
+  </main>
+</body>
+</html>

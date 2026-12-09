@@ -1,0 +1,23 @@
+/* Board lab (Phase 0 spike) — developer page, not part of the student UI. */
+:root { color-scheme: light; --ink: #1e1e1e; --muted: #5c6370; --line: #e3e6ec; --accent: #4f46e5; --ok: #0f9d58; --bad: #d93025; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: grid; grid-template-columns: 340px 1fr; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #f6f7fb; }
+.lab-panel { padding: 18px; border-right: 1px solid var(--line); background: #fff; overflow: auto; }
+.lab-panel h1 { font-size: 18px; margin: 0 0 4px; }
+.lab-sub { margin: 0 0 14px; color: var(--muted); font-size: 12.5px; }
+.lab-actions { display: grid; gap: 8px; }
+.lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+button { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; text-align: left; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); text-align: center; font-weight: 600; }
+.lab-results { margin: 16px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 12.5px; }
+.lab-results li[data-ok="true"]::marker { color: var(--ok); }
+.lab-results li[data-ok="false"]::marker { color: var(--bad); }
+.lab-results b { font-weight: 600; }
+.lab-results .ok { color: var(--ok); }
+.lab-results .bad { color: var(--bad); }
+.lab-results small { display: block; color: var(--muted); word-break: break-word; }
+.lab-board-wrap { position: relative; padding: 16px; min-width: 0; }
+.lab-board { height: 100%; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.lab-scratch { position: absolute; left: -10000px; top: 0; font-size: 40px; color: #1e1e1e; }
